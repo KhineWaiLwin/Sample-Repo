@@ -2,6 +2,10 @@
 
 A static, one-page marketing consultancy website built with vanilla HTML/CSS/JS — no frameworks, no build tools, no package manager.
 
+![Screenshot of the live site](assets/screenshot.png)
+
+**Live site:** https://khinewailwin.github.io/Sample-Repo/
+
 ## Files
 
 - `index.html` — all markup; loads Google Font "Inter", then `styles.css`, then `script.js` (deferred)
