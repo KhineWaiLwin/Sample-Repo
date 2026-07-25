@@ -28,6 +28,8 @@ Single page with six anchor-linked sections targeted by the sticky nav:
 
 The audit lead magnet and the enquiry form cross-link to each other, so a visitor who signs up for the free checklist is also offered a path to book a strategy call, and vice versa.
 
+A floating WhatsApp widget (bottom-right, all sections) offers a few suggested pre-filled queries that open a chat with the business's WhatsApp number via `wa.me` links.
+
 ## Running locally
 
 No build or dev server is required. Open `index.html` directly in a browser, or serve the directory with any static file server if `fetch()` calls need a non-`file://` origin:

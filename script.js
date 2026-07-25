@@ -20,6 +20,51 @@ navLinks.querySelectorAll("a").forEach((link) => {
   });
 });
 
+// WhatsApp floating widget
+
+const whatsappFab = document.getElementById("whatsapp-fab");
+const whatsappPanel = document.getElementById("whatsapp-panel");
+const whatsappClose = document.getElementById("whatsapp-close");
+
+function closeWhatsappPanel() {
+  whatsappPanel.hidden = true;
+  whatsappFab.setAttribute("aria-expanded", "false");
+}
+
+function openWhatsappPanel() {
+  whatsappPanel.hidden = false;
+  whatsappFab.setAttribute("aria-expanded", "true");
+}
+
+whatsappFab.addEventListener("click", () => {
+  if (whatsappPanel.hidden) {
+    openWhatsappPanel();
+  } else {
+    closeWhatsappPanel();
+  }
+});
+
+whatsappClose.addEventListener("click", () => {
+  closeWhatsappPanel();
+  whatsappFab.focus();
+});
+
+document.addEventListener("click", (event) => {
+  if (whatsappPanel.hidden) return;
+  const clickedInside =
+    whatsappPanel.contains(event.target) || whatsappFab.contains(event.target);
+  if (!clickedInside) {
+    closeWhatsappPanel();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !whatsappPanel.hidden) {
+    closeWhatsappPanel();
+    whatsappFab.focus();
+  }
+});
+
 // Enquiry form (bottom-funnel)
 
 const form = document.getElementById("enquiry-form");
@@ -42,6 +87,14 @@ function clearErrors(fieldMap, status) {
   Object.keys(fieldMap).forEach((key) => setFieldError(fieldMap, key, ""));
   status.textContent = "";
   status.className = "form-status";
+}
+
+function speakThankYou() {
+  if (!("speechSynthesis" in window)) return;
+  const utterance = new SpeechSynthesisUtterance(
+    "Thank you for your submission. We will get back in 3 business days."
+  );
+  window.speechSynthesis.speak(utterance);
 }
 
 function validate() {
@@ -105,6 +158,7 @@ form.addEventListener("submit", async (event) => {
       statusEl.textContent = "Thanks — your message has been sent. We'll be in touch soon.";
       statusEl.className = "form-status success";
       form.reset();
+      speakThankYou();
     } else {
       statusEl.textContent = "Something went wrong sending your message. Please try again.";
       statusEl.className = "form-status error";
