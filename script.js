@@ -1,6 +1,26 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/khinewailwin145@gmail.com";
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Mobile nav toggle
+
+const navToggle = document.getElementById("nav-toggle");
+const navLinks = document.getElementById("nav-links");
+
+navToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("is-open");
+  navToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+navLinks.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Enquiry form (bottom-funnel)
 
 const form = document.getElementById("enquiry-form");
 const submitBtn = document.getElementById("submit-btn");
@@ -12,39 +32,37 @@ const fields = {
   message: { input: document.getElementById("message"), error: document.getElementById("message-error") },
 };
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function setFieldError(key, message) {
-  const { input, error } = fields[key];
+function setFieldError(fieldMap, key, message) {
+  const { input, error } = fieldMap[key];
   error.textContent = message;
   input.classList.toggle("invalid", Boolean(message));
 }
 
-function clearErrors() {
-  Object.keys(fields).forEach((key) => setFieldError(key, ""));
-  statusEl.textContent = "";
-  statusEl.className = "form-status";
+function clearErrors(fieldMap, status) {
+  Object.keys(fieldMap).forEach((key) => setFieldError(fieldMap, key, ""));
+  status.textContent = "";
+  status.className = "form-status";
 }
 
 function validate() {
   let isValid = true;
 
   if (!fields.name.input.value.trim()) {
-    setFieldError("name", "Please enter your name.");
+    setFieldError(fields, "name", "Please enter your name.");
     isValid = false;
   }
 
   const emailValue = fields.email.input.value.trim();
   if (!emailValue) {
-    setFieldError("email", "Please enter your email.");
+    setFieldError(fields, "email", "Please enter your email.");
     isValid = false;
   } else if (!EMAIL_REGEX.test(emailValue)) {
-    setFieldError("email", "Please enter a valid email address.");
+    setFieldError(fields, "email", "Please enter a valid email address.");
     isValid = false;
   }
 
   if (!fields.message.input.value.trim()) {
-    setFieldError("message", "Please enter a message.");
+    setFieldError(fields, "message", "Please enter a message.");
     isValid = false;
   }
 
@@ -53,7 +71,7 @@ function validate() {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  clearErrors();
+  clearErrors(fields, statusEl);
 
   if (!validate()) {
     return;
@@ -64,6 +82,7 @@ form.addEventListener("submit", async (event) => {
     email: fields.email.input.value.trim(),
     company: document.getElementById("company").value.trim(),
     message: fields.message.input.value.trim(),
+    _subject: "New Enquiry — Northline Website",
   };
 
   submitBtn.disabled = true;
@@ -71,7 +90,7 @@ form.addEventListener("submit", async (event) => {
   statusEl.className = "form-status";
 
   try {
-    const response = await fetch(FORMSPREE_ENDPOINT, {
+    const response = await fetch(FORMSUBMIT_ENDPOINT, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -80,7 +99,9 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(payload),
     });
 
-    if (response.ok) {
+    const result = await response.json().catch(() => null);
+
+    if (response.ok && result?.success !== "false") {
       statusEl.textContent = "Thanks — your message has been sent. We'll be in touch soon.";
       statusEl.className = "form-status success";
       form.reset();
@@ -93,5 +114,89 @@ form.addEventListener("submit", async (event) => {
     statusEl.className = "form-status error";
   } finally {
     submitBtn.disabled = false;
+  }
+});
+
+// Free Growth Audit Checklist (lead magnet, top-of-funnel)
+
+const auditForm = document.getElementById("audit-form");
+const auditSubmitBtn = document.getElementById("audit-submit-btn");
+const auditStatusEl = document.getElementById("audit-form-status");
+const auditRevealLink = document.getElementById("audit-reveal-link");
+const auditUpsellLink = document.getElementById("audit-upsell-link");
+
+const auditFields = {
+  name: { input: document.getElementById("audit-name"), error: document.getElementById("audit-name-error") },
+  email: { input: document.getElementById("audit-email"), error: document.getElementById("audit-email-error") },
+};
+
+function validateAudit() {
+  let isValid = true;
+
+  if (!auditFields.name.input.value.trim()) {
+    setFieldError(auditFields, "name", "Please enter your name.");
+    isValid = false;
+  }
+
+  const emailValue = auditFields.email.input.value.trim();
+  if (!emailValue) {
+    setFieldError(auditFields, "email", "Please enter your email.");
+    isValid = false;
+  } else if (!EMAIL_REGEX.test(emailValue)) {
+    setFieldError(auditFields, "email", "Please enter a valid email address.");
+    isValid = false;
+  }
+
+  return isValid;
+}
+
+auditForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearErrors(auditFields, auditStatusEl);
+  auditRevealLink.hidden = true;
+  auditUpsellLink.hidden = true;
+
+  if (!validateAudit()) {
+    return;
+  }
+
+  const payload = {
+    name: auditFields.name.input.value.trim(),
+    email: auditFields.email.input.value.trim(),
+    _subject: "Growth Audit Checklist Request — Northline Website",
+    _autoresponse: "Thanks for requesting the Northline Growth Audit Checklist. Here it is: https://khinewailwin.github.io/Sample-Repo/growth-audit-checklist.html",
+  };
+
+  auditSubmitBtn.disabled = true;
+  auditStatusEl.textContent = "Sending…";
+  auditStatusEl.className = "form-status";
+
+  try {
+    const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const result = await response.json().catch(() => null);
+
+    if (response.ok && result?.success !== "false") {
+      auditStatusEl.textContent = "Sent! Check your inbox — and open it below.";
+      auditStatusEl.className = "form-status success";
+      auditRevealLink.hidden = false;
+      auditUpsellLink.hidden = false;
+      auditForm.reset();
+    } else {
+      auditStatusEl.textContent = "Something went wrong. Please try again.";
+      auditStatusEl.className = "form-status error";
+    }
+  } catch (err) {
+    auditStatusEl.textContent = "Network error — please check your connection and try again.";
+    auditStatusEl.className = "form-status error";
+  } finally {
+    auditSubmitBtn.disabled = false;
   }
 });

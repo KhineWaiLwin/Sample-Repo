@@ -3,84 +3,326 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Northline Marketing Consultancy</title>
-  <meta name="description" content="Marketing That Moves the Needle — strategy, growth, and creative consultancy." />
+
+  <title>Northline — Growth Marketing Consultancy for Ambitious Brands</title>
+  <meta name="description" content="Northline fixes positioning, runs growth campaigns, and proves ROI for ambitious brands. Get the free 12-point Growth Audit Checklist." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://khinewailwin.github.io/Sample-Repo/" />
+  <meta name="theme-color" content="#142420" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Northline — Growth Marketing Consultancy for Ambitious Brands" />
+  <meta property="og:description" content="We fix positioning, run growth campaigns, and prove ROI. Get the free 12-point Growth Audit Checklist and see where your funnel leaks." />
+  <meta property="og:url" content="https://khinewailwin.github.io/Sample-Repo/" />
+  <meta property="og:image" content="https://khinewailwin.github.io/Sample-Repo/assets/screenshot.png" />
+  <meta property="og:site_name" content="Northline" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Northline — Growth Marketing Consultancy for Ambitious Brands" />
+  <meta name="twitter:description" content="We fix positioning, run growth campaigns, and prove ROI. Get the free 12-point Growth Audit Checklist." />
+  <meta name="twitter:image" content="https://khinewailwin.github.io/Sample-Repo/assets/screenshot.png" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23142420'/%3E%3Cpath d='M28 68 L28 32 L72 68 L72 32' stroke='%23DE4E28' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Northline",
+    "description": "Growth marketing consultancy helping ambitious brands fix positioning, run growth campaigns, and prove ROI.",
+    "url": "https://khinewailwin.github.io/Sample-Repo/",
+    "email": "khinewailwin145@gmail.com",
+    "areaServed": "Worldwide",
+    "priceRange": "$$",
+    "serviceType": ["Positioning strategy", "Growth marketing campaigns", "Conversion and funnel audits"]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How fast will I hear back after I send an enquiry?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Within one business day. A strategist reads every brief personally — no forms disappearing into a queue." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you work with early-stage startups, or only established brands?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Both. We take on early-stage teams that already have paying customers and a story worth sharpening, alongside established brands scaling an existing funnel." }
+      },
+      {
+        "@type": "Question",
+        "name": "What does the free Growth Audit Checklist actually include?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The same 12-point checklist we run before every client kickoff, covering positioning, funnel leaks, messaging clarity, and quick conversion wins — delivered instantly, no sales call required." }
+      },
+      {
+        "@type": "Question",
+        "name": "How is Northline different from a typical marketing agency?",
+        "acceptedAnswer": { "@type": "Answer", "text": "We work as an embedded strategist, not a project vendor. We audit, rewrite the positioning, and run the campaigns ourselves — then report the one number that moved." }
+      },
+      {
+        "@type": "Question",
+        "name": "What's the typical engagement length?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Most engagements run 90 days to hit a first measurable result, then continue on a month-to-month retainer once the growth model is proven." }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav">
     <div class="nav-inner">
       <a href="#home" class="logo">Northline</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#home">Home</a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#audit">Free Audit</a>
         <a href="#testimonials">Testimonials</a>
-        <a href="#contact">Contact</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="nav-cta">Book a Strategy Call</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section id="home" class="hero">
       <div class="hero-inner">
-        <p class="eyebrow">Marketing Consultancy</p>
-        <h1>Marketing That Moves the Needle</h1>
-        <p class="subhead">
-          We partner with ambitious brands to turn strategy into measurable growth —
-          combining data-driven insight with creative that actually converts.
+        <div class="hero-copy">
+          <p class="eyebrow reveal reveal-1">Growth Marketing Consultancy</p>
+          <h1 class="reveal reveal-2">
+            Marketing that gets
+            <span class="edit-mark">
+              <span class="struck">noticed</span>
+              <span class="rewrite">bought<span class="rewrite-underline" aria-hidden="true"></span></span>
+            </span>.
+          </h1>
+          <p class="subhead reveal reveal-3">
+            Northline is the outside strategist ambitious founders call when the marketing sounds
+            fine but the pipeline doesn't move. We audit, rewrite, and run the campaigns —
+            then show you the number that changed.
+          </p>
+          <div class="hero-actions reveal reveal-4">
+            <a href="#audit" class="btn btn-primary">Get the Free Growth Audit</a>
+            <a href="#contact" class="btn btn-ghost">Book a Strategy Call</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-4" aria-hidden="true">
+          <div class="memo-card">
+            <p class="memo-heading">Strategy Memo — Draft 3</p>
+            <div class="memo-line memo-line-bar" style="--w: 88%"></div>
+            <div class="memo-line memo-line-bar" style="--w: 64%"></div>
+            <p class="memo-line memo-live">
+              Positioning: <del>innovative solutions</del> <ins>fixes CAC in 90 days</ins>
+            </p>
+            <div class="memo-line memo-line-bar" style="--w: 72%"></div>
+            <div class="memo-line memo-line-bar" style="--w: 45%"></div>
+            <p class="memo-note">this is the sentence that changes your funnel</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services">
+      <div class="section-inner">
+        <p class="eyebrow eyebrow-center">How We Help</p>
+        <h2>Three Ways We Move the Needle</h2>
+        <p class="section-subhead">Pick a starting point. Most clients need all three within the first year.</p>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <circle cx="20" cy="20" r="4" fill="currentColor" />
+              <line x1="20" y1="5" x2="20" y2="10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <h3>Positioning &amp; Message Strategy</h3>
+            <p>We interview your best customers, find the sentence that actually makes them buy, and rewrite every touchpoint around it.</p>
+          </article>
+
+          <article class="service-card">
+            <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M6 30 L15 20 L22 26 L34 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M26 8 H34 V16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h3>Growth Campaigns</h3>
+            <p>Paid, lifecycle, and content built to a CAC target from day one — not vanity metrics that don't survive a board meeting.</p>
+          </article>
+
+          <article class="service-card">
+            <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M6 8 H34 L23 22 V32 L17 29 V22 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+            </svg>
+            <h3>Conversion &amp; Funnel Audits</h3>
+            <p>A full trace of where prospects drop off, ranked by revenue impact, with fixes your team can ship the same week.</p>
+          </article>
+        </div>
+
+        <p class="services-cta">
+          Want the same audit we run before every client kickoff? <a href="#audit">Get it free →</a>
         </p>
-        <a href="#contact" class="btn btn-primary">Start the Conversation</a>
+      </div>
+    </section>
+
+    <section id="audit" class="audit">
+      <div class="section-inner audit-inner">
+        <div class="audit-copy">
+          <p class="eyebrow">Free Resource</p>
+          <h2>The 12-Point Growth Audit Checklist</h2>
+          <p class="section-lead">
+            The same checklist we run before every client kickoff. Find out where your
+            funnel is leaking in about fifteen minutes — no sales call required.
+          </p>
+          <ul class="audit-list">
+            <li><span class="check" aria-hidden="true">✓</span> Positioning gaps competitors are exploiting</li>
+            <li><span class="check" aria-hidden="true">✓</span> The three most common funnel leak points</li>
+            <li><span class="check" aria-hidden="true">✓</span> A messaging clarity score for your homepage</li>
+            <li><span class="check" aria-hidden="true">✓</span> Quick conversion wins you can ship this week</li>
+          </ul>
+          <p class="audit-proof">Used in 40+ client kickoffs since 2021.</p>
+        </div>
+
+        <div class="audit-form-card">
+          <form id="audit-form" novalidate>
+            <div class="form-row">
+              <label for="audit-name">Name</label>
+              <input type="text" id="audit-name" name="name" autocomplete="name" required />
+              <span class="field-error" id="audit-name-error"></span>
+            </div>
+            <div class="form-row">
+              <label for="audit-email">Email</label>
+              <input type="email" id="audit-email" name="email" autocomplete="email" required />
+              <span class="field-error" id="audit-email-error"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="audit-submit-btn">Send Me the Checklist</button>
+            <p class="form-microcopy">No spam. One email, then it's your inbox again.</p>
+            <p class="form-status" id="audit-form-status" role="status" aria-live="polite"></p>
+            <a href="growth-audit-checklist.html" class="audit-reveal-link" id="audit-reveal-link" target="_blank" rel="noopener" hidden>
+              Open your checklist now →
+            </a>
+            <a href="#contact" class="audit-upsell-link" id="audit-upsell-link" hidden>
+              Want us to walk through it with you? Book a free strategy call →
+            </a>
+          </form>
+        </div>
       </div>
     </section>
 
     <section id="testimonials" class="testimonials">
       <div class="section-inner">
-        <h2>What Our Clients Say</h2>
-        <p class="section-subhead">Real results, from teams who trusted us with their growth.</p>
+        <p class="eyebrow eyebrow-center">Client Field Notes</p>
+        <h2>What Our Clients Report</h2>
+        <p class="section-subhead">Real engagements, real movement.</p>
+
+        <div class="stat-strip">
+          <div class="stat"><span class="stat-num">2x</span><span class="stat-label">Qualified leads</span></div>
+          <div class="stat"><span class="stat-num">⅓</span><span class="stat-label">Lower CAC</span></div>
+          <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Engagements run</span></div>
+        </div>
 
         <div class="testimonial-grid">
           <article class="testimonial-card">
-            <div class="avatar" aria-hidden="true">JR</div>
+            <div class="card-rule" aria-hidden="true"></div>
             <blockquote>
               &ldquo;Northline rebuilt our funnel from the ground up. Within two quarters our
               qualified leads doubled and our cost per acquisition dropped by a third.&rdquo;
             </blockquote>
-            <p class="client-name">Jamie Ruiz</p>
-            <p class="client-role">VP Marketing, Halcyon Goods</p>
+            <footer>
+              <p class="client-name">Jamie Ruiz</p>
+              <p class="client-role">VP Marketing — Halcyon Goods</p>
+            </footer>
           </article>
 
           <article class="testimonial-card">
-            <div class="avatar" aria-hidden="true">TM</div>
+            <div class="card-rule" aria-hidden="true"></div>
             <blockquote>
               &ldquo;They don't just hand over a deck — they roll up their sleeves and execute
               alongside our team. The most hands-on consultancy we've worked with.&rdquo;
             </blockquote>
-            <p class="client-name">Tara Mensah</p>
-            <p class="client-role">Founder, Boro Studio</p>
+            <footer>
+              <p class="client-name">Tara Mensah</p>
+              <p class="client-role">Founder — Boro Studio</p>
+            </footer>
           </article>
 
           <article class="testimonial-card">
-            <div class="avatar" aria-hidden="true">DK</div>
+            <div class="card-rule" aria-hidden="true"></div>
             <blockquote>
               &ldquo;Sharp strategic thinking paired with genuinely great creative. Our brand
               finally feels as strong as our product.&rdquo;
             </blockquote>
-            <p class="client-name">David Kwan</p>
-            <p class="client-role">CEO, Fieldnote</p>
+            <footer>
+              <p class="client-name">David Kwan</p>
+              <p class="client-role">CEO — Fieldnote</p>
+            </footer>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="section-inner faq-inner">
+        <p class="eyebrow eyebrow-center">Before You Ask</p>
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How fast will I hear back after I send an enquiry?</summary>
+            <p>Within one business day. A strategist reads every brief personally — no forms disappearing into a queue.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you work with early-stage startups, or only established brands?</summary>
+            <p>Both. We take on early-stage teams that already have paying customers and a story worth sharpening, alongside established brands scaling an existing funnel.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What does the free Growth Audit Checklist actually include?</summary>
+            <p>The same 12-point checklist we run before every client kickoff, covering positioning, funnel leaks, messaging clarity, and quick conversion wins — delivered instantly, no sales call required.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is Northline different from a typical marketing agency?</summary>
+            <p>We work as an embedded strategist, not a project vendor. We audit, rewrite the positioning, and run the campaigns ourselves — then report the one number that moved.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What's the typical engagement length?</summary>
+            <p>Most engagements run 90 days to hit a first measurable result, then continue on a month-to-month retainer once the growth model is proven.</p>
+          </details>
         </div>
       </div>
     </section>
 
     <section id="contact" class="contact">
       <div class="section-inner contact-inner">
+        <p class="eyebrow eyebrow-center">Start a Brief</p>
         <h2>Let's Talk Strategy</h2>
         <p class="section-subhead">Tell us a bit about your goals and we'll be in touch within one business day.</p>
+        <p class="contact-alt-cta">Not ready to talk yet? <a href="#audit">Grab the free Growth Audit Checklist</a> instead.</p>
+
+        <ol class="process-steps">
+          <li><span class="step-num">1</span> We read your brief</li>
+          <li><span class="step-num">2</span> 20-minute intro call</li>
+          <li><span class="step-num">3</span> Proposal within 48 hours</li>
+        </ol>
 
         <form id="enquiry-form" novalidate>
           <div class="form-row">
@@ -106,7 +348,8 @@
             <span class="field-error" id="message-error"></span>
           </div>
 
-          <button type="submit" class="btn btn-primary" id="submit-btn">Send Enquiry</button>
+          <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Send Enquiry</button>
+          <p class="form-microcopy">Replies within one business day. No obligation.</p>
 
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -115,7 +358,20 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Northline Marketing Consultancy. All rights reserved.</p>
+    <div class="section-inner footer-inner">
+      <div class="footer-brand">
+        <p class="logo footer-logo">Northline</p>
+        <p class="footer-tagline">Growth marketing consultancy for ambitious brands.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#audit">Free Audit</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="mailto:khinewailwin145@gmail.com">khinewailwin145@gmail.com</a>
+      </nav>
+    </div>
+    <p class="footer-copyright">&copy; <span id="year"></span> Northline Marketing Consultancy. All rights reserved.</p>
   </footer>
 
   <script src="script.js" defer></script>
