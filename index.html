@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northline Marketing Consultancy</title>
+  <meta name="description" content="Marketing That Moves the Needle — strategy, growth, and creative consultancy." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#home" class="logo">Northline</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Marketing Consultancy</p>
+        <h1>Marketing That Moves the Needle</h1>
+        <p class="subhead">
+          We partner with ambitious brands to turn strategy into measurable growth —
+          combining data-driven insight with creative that actually converts.
+        </p>
+        <a href="#contact" class="btn btn-primary">Start the Conversation</a>
+      </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+      <div class="section-inner">
+        <h2>What Our Clients Say</h2>
+        <p class="section-subhead">Real results, from teams who trusted us with their growth.</p>
+
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <div class="avatar" aria-hidden="true">JR</div>
+            <blockquote>
+              &ldquo;Northline rebuilt our funnel from the ground up. Within two quarters our
+              qualified leads doubled and our cost per acquisition dropped by a third.&rdquo;
+            </blockquote>
+            <p class="client-name">Jamie Ruiz</p>
+            <p class="client-role">VP Marketing, Halcyon Goods</p>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="avatar" aria-hidden="true">TM</div>
+            <blockquote>
+              &ldquo;They don't just hand over a deck — they roll up their sleeves and execute
+              alongside our team. The most hands-on consultancy we've worked with.&rdquo;
+            </blockquote>
+            <p class="client-name">Tara Mensah</p>
+            <p class="client-role">Founder, Boro Studio</p>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="avatar" aria-hidden="true">DK</div>
+            <blockquote>
+              &ldquo;Sharp strategic thinking paired with genuinely great creative. Our brand
+              finally feels as strong as our product.&rdquo;
+            </blockquote>
+            <p class="client-name">David Kwan</p>
+            <p class="client-role">CEO, Fieldnote</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="section-inner contact-inner">
+        <h2>Let's Talk Strategy</h2>
+        <p class="section-subhead">Tell us a bit about your goals and we'll be in touch within one business day.</p>
+
+        <form id="enquiry-form" novalidate>
+          <div class="form-row">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required />
+            <span class="field-error" id="name-error"></span>
+          </div>
+
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+            <span class="field-error" id="email-error"></span>
+          </div>
+
+          <div class="form-row">
+            <label for="company">Company <span class="optional">(optional)</span></label>
+            <input type="text" id="company" name="company" autocomplete="organization" />
+          </div>
+
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <span class="field-error" id="message-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submit-btn">Send Enquiry</button>
+
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Northline Marketing Consultancy. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
